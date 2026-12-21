@@ -10,6 +10,23 @@ public class Main {
         PcapFileReader reader = new PcapFileReader();
         PacketParser parser = new PacketParser();
         ConnectionTracker tracker = new ConnectionTracker();
+        PacketFilter filter = new PacketFilter();
+
+        // Configure filtering rules
+        filter.addRule(
+                "UDP", null, null, null, null,
+                PacketFilter.Action.BLOCK
+        );
+
+        filter.addRule(
+                null, null, null, null, 23,
+                PacketFilter.Action.BLOCK
+        );
+
+        filter.addRule(
+                "TCP", null, null, null, null,
+                PacketFilter.Action.ALLOW
+        );
 
         try {
 
@@ -35,6 +52,8 @@ public class Main {
                 System.out.println(packet);
 
                 tracker.track(packet);
+
+                filter.isAllowed(packet);
             }
 
             System.out.println(
@@ -42,6 +61,9 @@ public class Main {
             );
 
             tracker.printConnections();
+
+            filter.printRules();
+            filter.printStatistics();
 
         } catch (IOException e) {
 
