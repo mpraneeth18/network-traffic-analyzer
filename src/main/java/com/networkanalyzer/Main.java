@@ -9,6 +9,7 @@ public class Main {
 
         PcapFileReader reader = new PcapFileReader();
         PacketParser parser = new PacketParser();
+        ConnectionTracker tracker = new ConnectionTracker();
 
         try {
 
@@ -16,6 +17,7 @@ public class Main {
                     reader.readPackets("samples/http (2).cap");
 
             System.out.println("\n================ PACKET ANALYSIS ================");
+
             System.out.printf(
                     "%-15s %-15s %-8s %-8s %-8s %-8s%n",
                     "SOURCE IP", "DESTINATION IP",
@@ -31,11 +33,15 @@ public class Main {
                 NetworkPacket packet = parser.parse(rawPacket);
 
                 System.out.println(packet);
+
+                tracker.track(packet);
             }
 
             System.out.println(
                     "\nTotal packets analysed: " + rawPackets.size()
             );
+
+            tracker.printConnections();
 
         } catch (IOException e) {
 
