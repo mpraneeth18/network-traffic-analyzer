@@ -93,7 +93,7 @@ Upload a PCAP file to view the analysis results.
 
 ## Live Demo
 
-Coming soon.
+https://netscope-az3j.onrender.com/
 
 ## Author
 
