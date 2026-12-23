@@ -15,7 +15,7 @@ public class PacketFilter {
     private int allowedPackets;
     private int blockedPackets;
 
-    // Add a filtering rule
+    // Add a normal rule at the end.
     public void addRule(
             String protocol,
             String sourceIp,
@@ -34,7 +34,26 @@ public class PacketFilter {
         ));
     }
 
-    // Check whether a packet matches a rule
+    // Custom rules get priority over existing rules.
+    public void addPriorityRule(
+            String protocol,
+            String sourceIp,
+            String destinationIp,
+            Integer sourcePort,
+            Integer destinationPort,
+            Action action) {
+
+        rules.add(0, new Rule(
+                protocol,
+                sourceIp,
+                destinationIp,
+                sourcePort,
+                destinationPort,
+                action
+        ));
+    }
+
+    // Check whether a packet matches a rule.
     public boolean isAllowed(NetworkPacket packet) {
 
         for (Rule rule : rules) {
@@ -51,9 +70,18 @@ public class PacketFilter {
             }
         }
 
-        // Default action: allow if no rule matches
+        // Default action: allow if no rule matches.
         allowedPackets++;
         return true;
+    }
+
+    public void resetStatistics() {
+        allowedPackets = 0;
+        blockedPackets = 0;
+    }
+
+    public void clearRules() {
+        rules.clear();
     }
 
     public void printRules() {
@@ -79,11 +107,6 @@ public class PacketFilter {
         System.out.println("Total evaluated : "
                 + (allowedPackets + blockedPackets));
         System.out.println("=======================================");
-    }
-
-    public void resetStatistics() {
-        allowedPackets = 0;
-        blockedPackets = 0;
     }
 
     private static class Rule {

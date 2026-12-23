@@ -1,0 +1,817 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ========================================
+   1. GLOBAL STYLES
+======================================== */
+
+:root {
+    --bg: #0a0709;
+    --panel: rgba(42, 37, 41, 0.82);
+    --pink: #c9a0bd;
+    --pink-light: #e8c4dc;
+    --text: #f7f3f6;
+    --muted: #9a9199;
+    --green: #4ade80;
+    --red: #fb7185;
+    --border: rgba(255,255,255,0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at 75% 10%, #4a3643 0%, transparent 38%),
+        radial-gradient(ellipse at 15% 80%, #1a1318 0%, transparent 45%),
+        var(--bg);
+}
+
+button, input, label {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* ========================================
+   2. MAIN APPLICATION
+======================================== */
+
+.app-shell {
+    width: min(1500px, calc(100% - 36px));
+    min-height: calc(100dvh - 36px);
+    margin: 18px auto;
+    padding: 22px 26px 16px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    background: var(--panel);
+    backdrop-filter: blur(24px);
+    box-shadow: 0 25px 80px rgba(0,0,0,0.35);
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
+/* ========================================
+   3. HEADER
+======================================== */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.brand-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    color: #170f16;
+    background: linear-gradient(135deg, var(--pink), var(--pink-light));
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.brand h1 {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.eyebrow {
+    margin-top: 4px;
+    color: var(--pink);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.header-title {
+    text-align: right;
+}
+
+.header-title h2 {
+    font-size: clamp(19px, 2vw, 26px);
+    letter-spacing: -0.8px;
+}
+
+.header-title p {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* ========================================
+   4. UPLOAD TOOLBAR
+======================================== */
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: rgba(13, 11, 13, 0.48);
+}
+
+.toolbar h3 {
+    font-size: 13px;
+}
+
+.toolbar p {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.upload-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 17px;
+    border: 0;
+    border-radius: 30px;
+    color: #21151f;
+    background: linear-gradient(120deg, var(--pink), var(--pink-light));
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 250ms ease;
+    white-space: nowrap;
+}
+
+.upload-button:hover {
+    transform: scale(1.03);
+    box-shadow: 0 5px 25px rgba(201,160,189,0.22);
+}
+
+/* ========================================
+   5. DASHBOARD GRID
+======================================== */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: 125px 260px 125px;
+    gap: 14px;
+}
+
+.card {
+    min-width: 0;
+    padding: 16px 17px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at top right, rgba(201,160,189,0.08), transparent 42%),
+        linear-gradient(145deg, #171217, #0d0b0e);
+    transition: 250ms ease;
+}
+
+.card:hover {
+    border-color: rgba(255,255,255,0.16);
+    box-shadow: 0 8px 25px rgba(201,160,189,0.07);
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: #c5bbc5;
+    font-size: 11px;
+}
+
+.card-heading h3 {
+    color: var(--text);
+    font-size: 13px;
+}
+
+.card-heading p {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.metric-icon {
+    display: grid;
+    place-items: center;
+    width: 29px;
+    height: 29px;
+    flex-shrink: 0;
+    border: 1px solid rgba(201,160,189,0.15);
+    border-radius: 9px;
+    color: var(--pink-light);
+    background: rgba(201,160,189,0.08);
+}
+
+/* ========================================
+   6. METRIC CARDS
+======================================== */
+
+.metric-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.metric-card h2 {
+    margin-top: 8px;
+    font-size: clamp(21px, 2vw, 28px);
+    letter-spacing: -1px;
+}
+
+.metric-card p {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+/* ========================================
+   7. TRAFFIC CHART
+======================================== */
+
+.chart-card {
+    grid-column: span 3;
+    display: flex;
+    flex-direction: column;
+    min-height: 260px;
+}
+
+.status-pill {
+    padding: 7px 10px;
+    border: 1px solid rgba(201,160,189,0.2);
+    border-radius: 20px;
+    color: var(--pink-light);
+    font-size: 8px;
+    letter-spacing: 0.6px;
+    white-space: nowrap;
+}
+
+.chart-container {
+    position: relative;
+    flex: 1;
+    min-height: 160px;
+    margin-top: 10px;
+}
+
+/* ========================================
+   8. PROTOCOL DISTRIBUTION
+======================================== */
+
+.protocol-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 260px;
+}
+
+.protocol-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+    color: #bdb3bd;
+    font-size: 10px;
+}
+
+.protocol-row:last-child {
+    border-bottom: none;
+}
+
+.protocol-row strong {
+    color: white;
+}
+
+/* ========================================
+   9. FILTERING SUMMARY
+======================================== */
+
+.filter-card {
+    grid-column: span 4;
+    min-height: 125px;
+}
+
+.filter-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.filter-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: rgba(255,255,255,0.025);
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.filter-stat strong {
+    color: white;
+    font-size: 15px;
+}
+
+.filter-stat small {
+    color: var(--muted);
+    font-size: 8px;
+}
+
+.allowed strong {
+    color: var(--green);
+}
+
+.blocked strong {
+    color: var(--red);
+}
+
+/* ========================================
+   10. PACKET EXPLORER
+======================================== */
+
+.packet-explorer {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 0;
+    padding: 19px;
+}
+
+.packet-explorer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.packet-explorer-header h3 {
+    font-size: 14px;
+}
+
+.packet-explorer-header p {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* ========================================
+   11. PACKET SEARCH AND FILTERS
+======================================== */
+
+.packet-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+#packetSearch {
+    width: min(420px, 55%);
+    min-width: 0;
+    padding: 10px 13px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    color: var(--text);
+    background: rgba(10,7,9,0.75);
+    font-size: 10px;
+}
+
+#packetSearch::placeholder {
+    color: #756c75;
+}
+
+#packetSearch:focus {
+    border-color: rgba(201,160,189,0.6);
+    box-shadow: 0 0 0 3px rgba(201,160,189,0.08);
+}
+
+.packet-filters {
+    display: flex;
+    gap: 6px;
+}
+
+.packet-filter-btn {
+    padding: 8px 13px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--muted);
+    background: rgba(255,255,255,0.025);
+    font-size: 9px;
+    transition: 200ms ease;
+}
+
+.packet-filter-btn:hover,
+.packet-filter-btn.active {
+    border-color: rgba(201,160,189,0.5);
+    color: var(--pink-light);
+    background: rgba(201,160,189,0.13);
+}
+
+/* ========================================
+   12. PACKET TABLE
+======================================== */
+
+.packet-table-wrapper {
+    width: 100%;
+    height: 220px;
+    min-height: 220px;
+    max-height: 220px;
+    flex: none;
+    overflow-y: auto;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    scrollbar-width: thin;
+    scrollbar-color: #a47d99 #171217;
+}
+
+.packet-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+    font-size: 10px;
+}
+
+.packet-table th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 11px 12px;
+    color: var(--pink-light);
+    background: #211923;
+    border-bottom: 1px solid rgba(201,160,189,0.16);
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.packet-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.045);
+    color: #c9c0c9;
+}
+
+.packet-table tbody tr {
+    cursor: pointer;
+    transition: 150ms ease;
+}
+
+.packet-table tbody tr:hover {
+    background: rgba(201,160,189,0.07);
+}
+
+.packet-table tbody tr.selected-row {
+    background: rgba(201,160,189,0.13);
+    box-shadow: inset 3px 0 var(--pink);
+}
+
+.packet-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 8px;
+    font-weight: 700;
+}
+
+.packet-status.allowed {
+    color: var(--green);
+    background: rgba(74,222,128,0.1);
+}
+
+.packet-status.blocked {
+    color: var(--red);
+    background: rgba(251,113,133,0.1);
+}
+
+.empty-packets {
+    padding: 24px !important;
+    text-align: center;
+    color: var(--muted) !important;
+}
+
+/* Chrome and Edge scrollbar */
+
+.packet-table-wrapper::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+}
+
+.packet-table-wrapper::-webkit-scrollbar-track {
+    background: #171217;
+    border-radius: 10px;
+}
+
+.packet-table-wrapper::-webkit-scrollbar-thumb {
+    background: #a47d99;
+    border-radius: 10px;
+}
+
+.packet-table-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #d9aeca;
+}
+
+/* ========================================
+   13. PACKET DETAILS
+======================================== */
+
+.packet-details {
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+
+.packet-details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.packet-details-header h3 {
+    font-size: 12px;
+}
+
+.packet-details-header p {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.detail-hint {
+    color: var(--pink);
+    font-size: 8px;
+    letter-spacing: 0.8px;
+}
+
+.packet-details-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.packet-details-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    padding: 9px 11px;
+    border: 1px solid rgba(255,255,255,0.045);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.025);
+}
+
+.packet-details-grid span {
+    color: var(--muted);
+    font-size: 8px;
+}
+
+.packet-details-grid strong {
+    overflow: hidden;
+    color: #e9dfe8;
+    font-size: 10px;
+    text-overflow: ellipsis;
+}
+
+/* ========================================
+   14. TRAFFIC CONTROL
+======================================== */
+
+.packet-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 13px;
+    padding-top: 11px;
+    border-top: 1px solid var(--border);
+}
+
+.action-description strong {
+    color: var(--text);
+    font-size: 10px;
+}
+
+.action-description p {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 8px;
+}
+
+.packet-action-buttons {
+    display: flex;
+    gap: 9px;
+}
+
+.action-button {
+    padding: 9px 15px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-size: 9px;
+    font-weight: 700;
+    transition: 200ms ease;
+}
+
+.allow-button {
+    color: #8af0ad;
+    border-color: rgba(74,222,128,0.2);
+    background: rgba(74,222,128,0.1);
+}
+
+.block-button {
+    color: #ff9aaa;
+    border-color: rgba(251,113,133,0.2);
+    background: rgba(251,113,133,0.1);
+}
+
+.allow-button:hover:not(:disabled) {
+    background: rgba(74,222,128,0.2);
+}
+
+.block-button:hover:not(:disabled) {
+    background: rgba(251,113,133,0.2);
+}
+
+.action-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.rule-status {
+    min-height: 12px;
+    margin-top: 7px;
+    color: var(--pink-light);
+    font-size: 9px;
+}
+
+/* ========================================
+   15. FOOTER AND UPLOAD STATUS
+======================================== */
+
+.upload-status {
+    color: var(--muted);
+    text-align: center;
+    font-size: 9px;
+}
+
+.page-footer {
+    padding: 5px 0;
+    color: #766e76;
+    text-align: center;
+    font-size: 9px;
+}
+
+/* ========================================
+   16. TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 900px) {
+
+    .app-shell {
+        width: calc(100% - 24px);
+        margin: 12px auto;
+        padding: 18px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
+    }
+
+    .metric-card {
+        min-height: 125px;
+    }
+
+    .chart-card {
+        grid-column: span 2;
+        min-height: 250px;
+    }
+
+    .protocol-card {
+        min-height: 180px;
+    }
+
+    .filter-card {
+        grid-column: span 2;
+        min-height: 125px;
+    }
+
+    .packet-details-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ========================================
+   17. MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 560px) {
+
+    .app-shell {
+        width: calc(100% - 16px);
+        margin: 8px auto;
+        padding: 13px;
+        border-radius: 18px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .header-title {
+        text-align: left;
+    }
+
+    .toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-card,
+    .filter-card {
+        grid-column: span 1;
+    }
+
+    .chart-card {
+        min-height: 230px;
+    }
+
+    .filter-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .packet-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    #packetSearch {
+        width: 100%;
+    }
+
+    .packet-filters {
+        flex-wrap: wrap;
+    }
+
+    .packet-table-wrapper {
+        height: 220px;
+        min-height: 220px;
+        max-height: 220px;
+    }
+
+    .packet-table {
+        min-width: 750px;
+    }
+
+    .packet-details-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .packet-actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .packet-action-buttons {
+        flex-wrap: wrap;
+    }
+}

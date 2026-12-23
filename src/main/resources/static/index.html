@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetScope | Network Traffic Analyzer</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/js/app.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-shell">
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div class="brand">
+                <div class="brand-icon">N</div>
+                <div>
+                    <h1>NetScope</h1>
+                    <p class="eyebrow">NETWORK MONITORING WORKSPACE</p>
+                </div>
+            </div>
+
+            <div class="header-title">
+                <h2>Network Traffic Analyzer</h2>
+                <p>Understand your network traffic, one packet at a time.</p>
+            </div>
+
+        </header>
+
+        <!-- UPLOAD TOOLBAR -->
+        <section class="toolbar">
+
+            <div>
+                <h3>Traffic Dashboard</h3>
+                <p>Upload a capture file to analyse your network.</p>
+            </div>
+
+            <label class="upload-button" for="pcapFile">
+                + Upload PCAP
+            </label>
+
+            <input
+                id="pcapFile"
+                type="file"
+                accept=".pcap,.cap"
+                hidden
+            >
+
+        </section>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="dashboard-grid">
+
+            <!-- TOTAL PACKETS -->
+            <article class="card metric-card">
+                <div class="card-heading">
+                    <span>Total Packets</span>
+                    <span class="metric-icon">▤</span>
+                </div>
+
+                <h2 id="totalPackets">--</h2>
+                <p>Packets analysed</p>
+            </article>
+
+            <!-- TOTAL TRAFFIC -->
+            <article class="card metric-card">
+                <div class="card-heading">
+                    <span>Total Traffic</span>
+                    <span class="metric-icon">⌁</span>
+                </div>
+
+                <h2 id="totalBytes">--</h2>
+                <p>Total captured bytes</p>
+            </article>
+
+            <!-- CONNECTIONS -->
+            <article class="card metric-card">
+                <div class="card-heading">
+                    <span>Connections</span>
+                    <span class="metric-icon">◎</span>
+                </div>
+
+                <h2 id="totalConnections">--</h2>
+                <p>Unique network connections</p>
+            </article>
+
+            <!-- BLOCKED PACKETS -->
+            <article class="card metric-card">
+                <div class="card-heading">
+                    <span>Blocked Packets</span>
+                    <span class="metric-icon">◇</span>
+                </div>
+
+                <h2 id="blockedPackets">--</h2>
+                <p>Filtered by configured rules</p>
+            </article>
+
+            <!-- TRAFFIC CHART -->
+            <article class="card chart-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h3>Traffic Overview</h3>
+                        <p>Packet distribution in the uploaded capture</p>
+                    </div>
+
+                    <span class="status-pill">PCAP ANALYSIS</span>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="trafficChart"></canvas>
+                </div>
+
+            </article>
+
+            <!-- PROTOCOL DISTRIBUTION -->
+            <article class="card protocol-card">
+
+                <div class="card-heading">
+                    <h3>Protocol Distribution</h3>
+                    <span class="metric-icon">◉</span>
+                </div>
+
+                <div class="protocol-row">
+                    <span>TCP</span>
+                    <strong id="tcpPackets">--</strong>
+                </div>
+
+                <div class="protocol-row">
+                    <span>UDP</span>
+                    <strong id="udpPackets">--</strong>
+                </div>
+
+                <div class="protocol-row">
+                    <span>Other</span>
+                    <strong id="otherPackets">--</strong>
+                </div>
+
+            </article>
+
+            <!-- FILTERING SUMMARY -->
+            <article class="card filter-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h3>Filtering Summary</h3>
+                        <p>Overview of allowed and blocked traffic</p>
+                    </div>
+
+                    <span class="metric-icon">◇</span>
+                </div>
+
+                <div class="filter-summary-grid">
+
+                    <div class="filter-stat allowed">
+                        <span>Allowed packets</span>
+                        <strong id="allowedPackets">--</strong>
+                        <small id="allowedPercentage">--</small>
+                    </div>
+
+                    <div class="filter-stat blocked">
+                        <span>Blocked packets</span>
+                        <strong id="blockedSummary">--</strong>
+                        <small id="blockedPercentage">--</small>
+                    </div>
+
+                    <div class="filter-stat">
+                        <span>Allowed traffic</span>
+                        <strong id="allowedBytes">--</strong>
+                    </div>
+
+                    <div class="filter-stat">
+                        <span>Blocked traffic</span>
+                        <strong id="blockedBytes">--</strong>
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- PACKET EXPLORER -->
+        <section class="card packet-explorer">
+
+            <div class="packet-explorer-header">
+
+                <div>
+                    <h3>Packet Explorer</h3>
+                    <p>Inspect and manage individual packets from your capture.</p>
+                </div>
+
+                <span class="status-pill" id="packetCount">
+                    0 PACKETS
+                </span>
+
+            </div>
+
+            <!-- SEARCH AND FILTERS -->
+            <div class="packet-toolbar">
+
+                <input
+                    type="text"
+                    id="packetSearch"
+                    placeholder="Search source IP, destination IP or port..."
+                    autocomplete="off"
+                >
+
+                <div class="packet-filters">
+
+                    <button
+                        type="button"
+                        class="packet-filter-btn active"
+                        data-filter="ALL">
+                        All
+                    </button>
+
+                    <button
+                        type="button"
+                        class="packet-filter-btn"
+                        data-filter="ALLOWED">
+                        Allowed
+                    </button>
+
+                    <button
+                        type="button"
+                        class="packet-filter-btn"
+                        data-filter="BLOCKED">
+                        Blocked
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- PACKET TABLE -->
+            <div class="packet-table-wrapper">
+
+                <table class="packet-table">
+
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Source IP</th>
+                            <th>Destination IP</th>
+                            <th>Protocol</th>
+                            <th>Source Port</th>
+                            <th>Destination Port</th>
+                            <th>Length</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="packetTableBody">
+
+                        <tr>
+                            <td colspan="8" class="empty-packets">
+                                Upload a PCAP file to explore packets.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- SELECTED PACKET DETAILS -->
+            <div class="packet-details" id="packetDetails">
+
+                <div class="packet-details-header">
+
+                    <div>
+                        <h3>Selected Packet Details</h3>
+                        <p id="selectedPacketMessage">
+                            Select any packet row to view its information.
+                        </p>
+                    </div>
+
+                    <span class="detail-hint">PACKET INSPECTION</span>
+
+                </div>
+
+                <div class="packet-details-grid">
+
+                    <div>
+                        <span>Source IP</span>
+                        <strong id="detailSourceIp">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Destination IP</span>
+                        <strong id="detailDestinationIp">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Protocol</span>
+                        <strong id="detailProtocol">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Source Port</span>
+                        <strong id="detailSourcePort">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Destination Port</span>
+                        <strong id="detailDestinationPort">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Packet Length</span>
+                        <strong id="detailPacketLength">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Filtering Status</span>
+                        <strong id="detailStatus">--</strong>
+                    </div>
+
+                </div>
+
+                <!-- TRAFFIC CONTROL -->
+                <div class="packet-actions">
+
+                    <div class="action-description">
+                        <strong>Traffic Control</strong>
+                        <p>Apply a rule to matching traffic.</p>
+                    </div>
+
+                    <div class="packet-action-buttons">
+
+                        <button
+                            type="button"
+                            id="allowPacketBtn"
+                            class="action-button allow-button"
+                            disabled>
+                            ✓ Allow Traffic
+                        </button>
+
+                        <button
+                            type="button"
+                            id="blockPacketBtn"
+                            class="action-button block-button"
+                            disabled>
+                            ✕ Block Traffic
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <p id="ruleStatus" class="rule-status">
+                    Select a packet to enable traffic controls.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- UPLOAD STATUS -->
+        <p id="uploadStatus" class="upload-status">
+            Waiting for a capture file
+        </p>
+
+        <!-- FOOTER -->
+        <footer class="page-footer">
+            NetScope · Network Traffic Analyzer · Java 21 · Spring Boot
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>
